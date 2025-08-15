@@ -1,0 +1,121 @@
+{
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "mrr": 1.0192753676196195e-05,
+  "n_evaluated": 316971,
+  "n_hits": 262,
+  "hit_rate": 0.0008265740398963943,
+  "hits@1": 0,
+  "recall@1": 0.0,
+  "hits@5": 0,
+  "recall@5": 0.0,
+  "hits@10": 0,
+  "recall@10": 0.0,
+  "hits@20": 0,
+  "recall@20": 0.0,
+  "hits@50": 0,
+  "recall@50": 0.0,
+  "hits@100": 262,
+  "recall@100": 0.0008265740398963943,
+  "analysis": {
+    "unique_items_recommended": 297,
+    "total_predictions": 31697200,
+    "catalog_coverage": 7.241037813820972e-05,
+    "gini_coefficient": 0.050540101875613974,
+    "top_10_concentration": 0.04647331625506354,
+    "most_common_items": [
+      [
+        "B0935JRJ59B0935DN1BN",
+        220505
+      ],
+      [
+        "B09Y5HH44XB088FSHMQ3",
+        220505
+      ],
+      [
+        "B09B6RB4H9B07CVX3516",
+        220505
+      ],
+      [
+        "B01LWQ3DQ8B00H4IP38U",
+        115937
+      ],
+      [
+        "B08CN3G4N9B09BZR9JFG",
+        115937
+      ],
+      [
+        "B08PKLFM9TB08F2NDB39",
+        115937
+      ],
+      [
+        "B07S6C1DZ6B07S6C1DZ6",
+        115937
+      ],
+      [
+        "B086LBQK8GB01MDQQIKF",
+        115937
+      ],
+      [
+        "B09NB989Z4B09BTKNGN5",
+        115937
+      ],
+      [
+        "B008DJABEUB08QDTSQY5",
+        115937
+      ],
+      [
+        "B07Z662186B08LVHKSM5B07Z662186",
+        115937
+      ],
+      [
+        "B09DZ121YCB078JBHS86",
+        115937
+      ],
+      [
+        "B075V2FD1VB086KDW3W5",
+        115937
+      ],
+      [
+        "B08VW3DGJCB07ZSZQD22",
+        115937
+      ],
+      [
+        "B089MB7VFZB0963J155G",
+        115937
+      ],
+      [
+        "B006AUF6X0B006AUF6X0",
+        115937
+      ],
+      [
+        "B075B7X2PZB0080ZSQKS",
+        115937
+      ],
+      [
+        "B09Y1VPG5ZB09CYZRKD6",
+        115937
+      ],
+      [
+        "B09VPY8KJPB07PZR3PVB",
+        115937
+      ],
+      [
+        "B0B6FJKRVNB0B6FGSKCQ",
+        115937
+      ]
+    ],
+    "prediction_diversity": 9.369912799868758e-06
+  },
+  "latency": {
+    "mean_latency_ms": 0.0749506987631321,
+    "median_latency_ms": 0.08196698036044836,
+    "p95_latency_ms": 0.09741309331730007,
+    "p99_latency_ms": 0.11068830732256175,
+    "min_latency_ms": 0.05531194619834423,
+    "max_latency_ms": 0.11319294571876526
+  }
+}

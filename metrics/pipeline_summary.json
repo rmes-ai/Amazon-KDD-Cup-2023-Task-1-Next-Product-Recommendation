@@ -1,0 +1,13 @@
+{
+  "total_time": 224.62790060043335,
+  "models_trained": [
+    "baseline"
+  ],
+  "data_stats": {
+    "train_samples": 2945444,
+    "val_samples": 327272,
+    "test_samples": 316972,
+    "vocab_size": 4101622
+  },
+  "timestamp": "2025-08-14T04:52:31.375312"
+}

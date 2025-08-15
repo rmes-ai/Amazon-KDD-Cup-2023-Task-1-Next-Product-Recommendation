@@ -1,0 +1,44 @@
+service: "service:RecommendationService"
+
+description: "Multilingual Product Recommendation Service for KDD Cup 2023 Task 1"
+
+labels:
+  owner: "recommendation-team"
+  stage: "production"
+  task: "kdd-cup-2023-task1"
+
+include:
+  - "service.py"
+  - "training"
+  - "models"
+  - "preprocessed_data"
+
+exclude:
+  - "__pycache__"
+  - "*.pyc"
+  - ".git"
+  - "venv"
+
+python:
+  packages:
+    - pandas
+    - numpy
+    - scikit-learn
+    - torch
+    - pyarrow
+    - fastparquet
+    - psutil
+    - pydantic
+    - typing_extensions
+
+docker:
+  distro: debian
+  system_packages:
+    - build-essential
+    - gcc
+  env:
+    OMP_NUM_THREADS: "1"
+    OPENBLAS_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+    VECLIB_MAXIMUM_THREADS: "1"
+    NUMEXPR_NUM_THREADS: "1"

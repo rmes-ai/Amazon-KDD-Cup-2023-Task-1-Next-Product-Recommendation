@@ -1,0 +1,80 @@
+version: '3.8'
+
+services:
+  recommendation-service:
+    image: recommendation_service:latest  # Note: Use the tag from `bentoml containerize`
+    ports:
+      - "3000:3000"
+    environment:
+      - BENTOML_PORT=3000
+      - BENTOML_HOST=0.0.0.0
+      - OMP_NUM_THREADS=1
+      - OPENBLAS_NUM_THREADS=1
+    # The Bento is self-contained
+    healthcheck:
+      test: ["CMD-SHELL", "curl -X POST -f http://localhost:3000/health -H 'Content-Type: application/json' -d '{}'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    networks:
+      - recommendation-network
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '1'
+          memory: 1G
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - recommendation-service
+    networks:
+      - recommendation-network
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    networks:
+      - recommendation-network
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana-dashboards:/etc/grafana/provisioning/dashboards:ro
+    depends_on:
+      - prometheus
+    networks:
+      - recommendation-network
+    restart: unless-stopped
+
+networks:
+  recommendation-network:
+    driver: bridge
+
+volumes:
+  prometheus-data:
+  grafana-data:

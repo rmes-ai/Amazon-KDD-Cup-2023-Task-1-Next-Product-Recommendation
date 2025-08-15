@@ -1,0 +1,21 @@
+{
+  "model_type": "baseline",
+  "validation_mrr": 0.0,
+  "training_time": 12.477113723754883,
+  "model_info": {
+    "model_type": "BaselineRecommender",
+    "is_fitted": true,
+    "n_recommendations": 100,
+    "strategies": [
+      "Item-item collaborative filtering",
+      "Transition probabilities",
+      "Locale-specific popularity",
+      "Session pattern matching"
+    ],
+    "vocab_size": 4101622,
+    "n_locales": 3,
+    "n_session_patterns": 0,
+    "n_global_popular": 200
+  },
+  "timestamp": "2025-08-14T04:52:17.736274"
+}

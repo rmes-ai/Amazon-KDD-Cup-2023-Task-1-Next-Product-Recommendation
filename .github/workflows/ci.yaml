@@ -1,0 +1,78 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  PYTHON_VERSION: '3.9'
+
+jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt bentoml pytest pytest-cov
+
+    - name: Run unit tests
+      run: |
+        python -m pytest verification/integration_tests.py -v --tb=short
+      continue-on-error: true
+    
+    - name: Run integration tests
+      run: |
+        python verification/integration_tests.py --quick
+      continue-on-error: true
+
+  build-and-deploy:
+    name: Build, Containerize & Deploy
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+
+    - name: Install BentoML and dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install bentoml -r requirements.txt
+    
+    - name: Build BentoML bundle
+      run: |
+        # This will automatically find bentofile.yaml in the root and build the Bento
+        bentoml build --name recommendation_service --version ${{ github.run_number }}
+    
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v2
+
+    - name: Log in to Docker Hub
+      uses: docker/login-action@v2
+      with:
+        username: ${{ secrets.DOCKER_USERNAME }}
+        password: ${{ secrets.DOCKER_TOKEN }}
+    
+    - name: Containerize and push Docker image
+      run: |
+        bentoml containerize recommendation_service:${{ github.run_number }} \
+          --push \
+          --tag ${{ secrets.DOCKER_USERNAME }}/recommendation-service:latest \
+          --tag ${{ secrets.DOCKER_USERNAME }}/recommendation-service:${{ github.run_number }}

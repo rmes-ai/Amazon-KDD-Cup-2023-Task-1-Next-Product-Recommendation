@@ -1,0 +1,116 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: recommendation-service
+  namespace: recommendation
+  labels:
+    app: recommendation-service
+    version: v1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: recommendation-service
+  template:
+    metadata:
+      labels:
+        app: recommendation-service
+        version: v1
+    spec:
+      containers:
+      - name: recommendation-service
+        image: recommendation-service:latest
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: BENTOML_PORT
+          value: "3000"
+        - name: BENTOML_HOST
+          value: "0.0.0.0"
+        - name: OMP_NUM_THREADS
+          value: "1"
+        - name: OPENBLAS_NUM_THREADS
+          value: "1"
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "2000m"
+        livenessProbe:
+          exec:
+            command:
+              - "curl"
+              - "-X"
+              - "POST"
+              - "-f"
+              - "http://localhost:3000/health"
+              - "-H"
+              - "Content-Type: application/json"
+              - "-d"
+              - "{}"
+          initialDelaySeconds: 60
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 3
+        readinessProbe:
+          exec:
+            command:
+              - "curl"
+              - "-X"
+              - "POST"
+              - "-f"
+              - "http://localhost:3000/health"
+              - "-H"
+              - "Content-Type: application/json"
+              - "-d"
+              - "{}"
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: recommendation-service
+  namespace: recommendation
+  labels:
+    app: recommendation-service
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+    targetPort: 3000
+    protocol: TCP
+    name: http
+  selector:
+    app: recommendation-service
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: recommendation-service-hpa
+  namespace: recommendation
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: recommendation-service
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80

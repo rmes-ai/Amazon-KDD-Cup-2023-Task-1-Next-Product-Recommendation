@@ -1,0 +1,55 @@
+{
+  "timestamp": "2025-08-14T04:53:43.179674",
+  "checks": {
+    "model_files": {
+      "passed": true,
+      "missing_files": []
+    },
+    "model_loading": {
+      "passed": true
+    },
+    "inference": {
+      "passed": true
+    },
+    "performance": {
+      "passed": true,
+      "metrics": {
+        "mean_latency_ms": 0.08441248908638954,
+        "p95_latency_ms": 0.09978285524994134,
+        "p99_latency_ms": 0.10533952619880439,
+        "batch_1_ms": 0.09971205145120621,
+        "batch_10_ms": 0.24143606424331665,
+        "batch_50_ms": 0.7902688812464476,
+        "batch_100_ms": 1.5063669998198748
+      }
+    },
+    "memory": {
+      "passed": true,
+      "metrics": {
+        "baseline_memory_mb": 623.07421875,
+        "loaded_memory_mb": 623.07421875,
+        "model_memory_mb": 0.0,
+        "inference_memory_mb": 623.07421875,
+        "inference_increase_mb": 0.0
+      }
+    },
+    "reproducibility": {
+      "passed": true
+    },
+    "output_format": {
+      "passed": true
+    },
+    "versioning": {
+      "passed": true,
+      "version_info": {
+        "training_time": 12.477113723754883,
+        "validation_mrr": 0.0,
+        "model_hash": "e973a43cc074500d054c6256ecc9a208"
+      }
+    }
+  },
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "model_type": "baseline"
+}
